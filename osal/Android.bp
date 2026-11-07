@@ -32,6 +32,7 @@ cc_library_headers {
 
 cc_library_static {
     name: "libExynosC2OSAL",
+    defaults: ["libExynosC2_common_defaults"],
     proprietary: true,
     cflags: [
         "-fPIC",
@@ -42,15 +43,6 @@ cc_library_static {
         "-std=c++2a",
     ] + select(soong_config_variable("arm_gralloc", "gralloc3_compat_handle"), {
         true: ["-DGRALLOC_LEGACY_V3_HANDLE=1"],
-        default: [],
-    }) + select(soong_config_variable("openmax", "GPU_TYPE"), {
-        "sgpu": [
-            "-DHW_GPU_ALIGN=256",
-            "-DYV12_ALIGN=512",
-        ],
-        default: [],
-    }) + select(soong_config_variable("openmax", "USE_FULL_ST2094_40"), {
-        true: ["-DUSE_FULL_ST2094_40"],
         default: [],
     }),
 
