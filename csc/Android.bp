@@ -34,6 +34,7 @@ cc_library_headers {
 
 cc_library_static {
     name: "libExynosCSC",
+    defaults: ["libExynosC2_common_defaults"],
     proprietary: true,
     cflags: [
         "-fPIC",
@@ -46,9 +47,6 @@ cc_library_static {
         "sgpu": [
             "-DHW_GPU_ALIGN=256",
         ],
-        default: [],
-    }) + select(soong_config_variable("openmax", "USE_FULL_ST2094_40"), {
-        true: ["-DUSE_FULL_ST2094_40"],
         default: [],
     }),
 
