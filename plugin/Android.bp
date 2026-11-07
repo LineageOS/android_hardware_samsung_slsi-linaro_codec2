@@ -1,6 +1,6 @@
-
 cc_library_shared {
     name: "libc2filterplugin",
+    defaults: ["libExynosC2_common_defaults"],
     proprietary: true,
     cflags: [
         "-fPIC",
