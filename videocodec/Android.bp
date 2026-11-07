@@ -40,6 +40,7 @@ subdirs = [
 
 cc_library_static {
     name: "libExynosVideoCodec",
+    defaults: ["libExynosC2_common_defaults"],
     proprietary: true,
     cflags: [
         "-fPIC",
@@ -53,12 +54,6 @@ cc_library_static {
         default: [],
     }) + select(soong_config_variable("openmax", "SUPPORT_MFC_ENC_BT2020"), {
         true: ["-DBOARD_SUPPORT_MFC_ENC_BT2020"],
-        default: [],
-    }) + select(soong_config_variable("openmax", "USE_FLEXIBLE_P010"), {
-        true: ["-DUSE_FLEXIBLE_P010"],
-        default: [],
-    }) + select(soong_config_variable("openmax", "USE_FULL_ST2094_40"), {
-        true: ["-DUSE_FULL_ST2094_40"],
         default: [],
     }),
     header_libs: [

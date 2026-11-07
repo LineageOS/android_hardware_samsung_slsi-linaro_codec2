@@ -75,8 +75,35 @@ subdirs = [
     "services",
 ]
 
+cc_defaults {
+    name: "libExynosC2_common_defaults",
+    cflags: select(soong_config_variable("openmax", "USE_FLEXIBLE_P010"), {
+        true: ["-DUSE_FLEXIBLE_P010"],
+        default: [],
+    }) + select(soong_config_variable("openmax", "USE_FULL_ST2094_40"), {
+        true: ["-DUSE_FULL_ST2094_40"],
+        default: [],
+    }) + select(soong_config_variable("openmax", "USE_SMALL_SECURE_MEMORY"), {
+        true: ["-DUSE_SMALL_SECURE_MEMORY"],
+        default: [],
+    }) + select(soong_config_variable("openmax", "USE_SUPPORT_GPU_SBWC"), {
+        true: ["-DUSE_SUPPORT_GPU_SBWC"],
+        default: [],
+    }) + select(soong_config_variable("openmax", "GPU_TYPE"), {
+        "sgpu": [
+            "-DHW_GPU_ALIGN=256",
+            "-DYV12_ALIGN=512",
+        ],
+        default: [],
+    }) + select(soong_config_variable("openmax", "CHROMA_VALIGN"), {
+        any @ alignment: ["-DHW_CHROMA_VALIGN=" + alignment],
+        default: [],
+    }),
+}
+
 cc_library_shared {
     name: "libExynosC2ComponentStore",
+    defaults: ["libExynosC2_common_defaults"],
     proprietary: true,
     srcs: ["Exynos_C2_ComponentStore.cpp"],
     cflags: [
@@ -87,11 +114,8 @@ cc_library_shared {
         "-Wno-deprecated-enum-enum-conversion",
         "-std=gnu++1z",
         "-std=c++2a",
-    ] + select(soong_config_variable("openmax", "USE_FLEXIBLE_P010"), {
-        true: ["-DUSE_FLEXIBLE_P010"],
-        default: [],
-    }) + select(soong_config_variable("openmax", "USE_FULL_ST2094_40"), {
-        true: ["-DUSE_FULL_ST2094_40"],
+    ] + select(soong_config_variable("openmax", "MAX_SECURE_RESOURCE"), {
+        any @ flag_val: ["-DMAX_SECURE_RESOURCE=" + flag_val],
         default: [],
     }),
     header_libs: [
@@ -117,6 +141,7 @@ cc_library_shared {
 
 cc_defaults {
     name: "libExynosC2_defaults",
+    defaults: ["libExynosC2_common_defaults"],
     proprietary: true,
     srcs: [
         "c2component/Exynos_C2_Component.cpp",
@@ -126,14 +151,11 @@ cc_defaults {
         "filter/codec/Exynos_CodecBase_Filter.cpp",
         "filter/csc/Exynos_CSC_Filter.cpp",
     ],
-    cflags: [] + select(soong_config_variable("openmax", "USE_SW_CSC"), {
-        true: ["-DUSE_SW_CSC"],
+    cflags: select(soong_config_variable("openmax", "USE_CSC_FILTER"), {
+        true: ["-DUSE_CSC_FILTER"],
         default: [],
-    }) + select(soong_config_variable("openmax", "USE_FLEXIBLE_P010"), {
-        true: ["-DUSE_FLEXIBLE_P010"],
-        default: [],
-    }) + select(soong_config_variable("openmax", "USE_FULL_ST2094_40"), {
-        true: ["-DUSE_FULL_ST2094_40"],
+    }) + select(soong_config_variable("openmax", "UNSUPPORT_10BIT"), {
+        true: ["-DUNSUPPORT_10BIT"],
         default: [],
     }),
     header_libs: [
@@ -174,32 +196,17 @@ cc_defaults {
         "c2component/Exynos_C2_EncComponent.cpp",
         "filter/codec/Exynos_CodecEncBase_Filter.cpp",
     ],
-    cflags: select(soong_config_variable("openmax", "USE_SUPPORT_GPU_SBWC"), {
-        true: ["-DUSE_SUPPORT_GPU_SBWC"],
-        default: [],
-    }) + select(soong_config_variable("openmax", "USE_SMALL_SECURE_MEMORY"), {
-        true: ["-DUSE_SMALL_SECURE_MEMORY"],
-        default: [],
-    }) + select(soong_config_variable("openmax", "MAX_SECURE_RESOURCE"), {
-        any @ flag_val: ["-DMAX_SECURE_RESOURCE=" + flag_val],
-        default: [],
-    }) + select(soong_config_variable("openmax", "USE_CSC_FILTER"), {
-        true: ["-DUSE_CSC_FILTER"],
+    cflags: select(soong_config_variable("openmax", "USE_ENC_SW_CSC"), {
+        true: [
+            "-DUSE_CSC_FILTER",
+            "-DUSE_SW_CSC",
+        ],
         default: [],
     }) + select(soong_config_variable("openmax", "SUPPORT_MFC_ENC_RGB"), {
         true: ["-DSUPPORT_MFC_ENC_RGB"],
         default: [],
     }) + select(soong_config_variable("openmax", "USE_BLOB_ALLOCATOR"), {
         true: ["-DUSE_BLOB_ALLOCATOR"],
-        default: [],
-    }) + select(soong_config_variable("openmax", "USE_QUERY_HDR2SDR"), {
-        true: ["-DUSE_QUERY_HDR2SDR"],
-        default: [],
-    }) + select(soong_config_variable("openmax", "UNSUPPORT_10BIT"), {
-        true: ["-DUNSUPPORT_10BIT"],
-        default: [],
-    }) + select(soong_config_variable("openmax", "USE_FILMGRAIN_FILTER"), {
-        true: ["-DUSE_FILMGRAIN_FILTER"],
         default: [],
     }) + select(soong_config_variable("openmax", "USE_GDC"), {
         true: ["-DUSE_GDC_FILTER"],
@@ -216,6 +223,16 @@ cc_defaults {
 cc_defaults {
     name: "libExynosC2_dec_defaults",
     defaults: ["libExynosC2_defaults"],
+    cflags: select(soong_config_variable("openmax", "USE_DEC_SW_CSC"), {
+        true: [
+            "-DUSE_CSC_FILTER",
+            "-DUSE_SW_CSC",
+        ],
+        default: [],
+    }) + select(soong_config_variable("openmax", "USE_QUERY_HDR2SDR"), {
+        true: ["-DUSE_QUERY_HDR2SDR"],
+        default: [],
+    }),
     srcs: [
         "c2component/Exynos_C2_DecComponent.cpp",
         "filter/codec/Exynos_CodecDecBase_Filter.cpp",
@@ -454,9 +471,9 @@ cc_library_shared {
         "filter/postprocess/Exynos_HDR2SDR_Filter.cpp",
         "filter/postprocess/Exynos_PostControl_Filter.cpp",
     ],
-    local_include_dirs: ["filter/postprocess"],
     header_libs: [
         "libexynosc2_vp9component_headers",
+        "libexynosc2_postprocessfilter_headers",
     ],
 }
 
@@ -517,6 +534,7 @@ cc_library_shared {
 cc_library_shared {
     name: "libExynosC2WmvDec",
     defaults: ["libExynosC2_dec_defaults"],
+    cflags: ["-DBUILD_WMV"],
 
     srcs: [
         "c2component/vc1/Exynos_C2_Vc1DecComponent.cpp",
@@ -531,6 +549,10 @@ cc_library_shared {
 cc_library_shared {
     name: "libExynosC2Av1Dec",
     defaults: ["libExynosC2_dec_defaults"],
+    cflags: select(soong_config_variable("openmax", "USE_FILMGRAIN_FILTER"), {
+        true: ["-DUSE_FILMGRAIN_FILTER"],
+        default: [],
+    }),
 
     srcs: [
         "c2component/av1/Exynos_C2_Av1DecComponent.cpp",
@@ -541,12 +563,8 @@ cc_library_shared {
         "filter/postprocess/Exynos_PostControl_Filter.cpp",
     ],
 
-    local_include_dirs: [
-        "filter/postprocess",
-        "filter/codec/av1",
-    ],
-
     header_libs: [
-        "libexynosc2_vc1component_headers",
+        "libexynosc2_av1component_headers",
+        "libexynosc2_postprocessfilter_headers",
     ],
 }
