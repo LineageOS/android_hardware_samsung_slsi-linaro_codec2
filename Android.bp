@@ -550,6 +550,6 @@ cc_library_shared {
     ],
 
     header_libs: [
-        "libexynosc2_vc1component_headers",
+        "libexynosc2_av1component_headers",
     ],
 }
