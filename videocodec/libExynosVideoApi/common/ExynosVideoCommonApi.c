@@ -386,8 +386,8 @@ ExynosVideoErrorType MFC_Get_RealTimePriority(void *pHandle) {
     }
 
     if (Codec_OSAL_GetControl(pCtx, CODEC_OSAL_CID_ACTUAL_PRIORITY, &value) != 0) {
-        ALOGE("%s: Failed to get real time priority", __FUNCTION__);
-        ret = VIDEO_ERROR_APIFAIL;
+        /* The driver does not report the priority, assume the resource is available */
+        ALOGW("%s: Real time priority is not supported by the driver", __FUNCTION__);
         goto EXIT;
     }
 
