@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9a6851_59fbde2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35850
+      },
+      "writtenOn": "2026-11-16T18:09:48Z",
+      "side": 1,
+      "message": "This can be solved using a simple kernel commit instead\nhttps://github.com/ExtremeXT/android_kernel_samsung_s5e9925/commit/24df9f51b27f26a896cf1a8d699e04e1cdba3fe3",
+      "revId": "fef236f763848bd7852d66bda75249fae9052291",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
