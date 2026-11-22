@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ffac8a_821bc821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-11-22T11:41:28Z",
+      "side": 1,
+      "message": "Good stuff here. I can\u0027t imagine a diff of -84,+72 being called a fixup!",
+      "revId": "b39ff1d1afc8ef116d8cfb9ae37f5ec4522e3cde",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
