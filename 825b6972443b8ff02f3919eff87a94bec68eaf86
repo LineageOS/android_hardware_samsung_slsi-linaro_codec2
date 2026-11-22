@@ -16,6 +16,24 @@
       "message": "Replace with commit sha1",
       "revId": "825b6972443b8ff02f3919eff87a94bec68eaf86",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723b9d84_2db48e07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 36705
+      },
+      "writtenOn": "2026-11-22T13:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a154988d_f33a612a",
+      "revId": "825b6972443b8ff02f3919eff87a94bec68eaf86",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
