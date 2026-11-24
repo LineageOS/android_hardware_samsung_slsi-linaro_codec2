@@ -1493,7 +1493,7 @@ static ExynosVideoErrorType MFC_Decoder_Get_Geometry_Outbuf(
             pOutGeometry->eColorFormat = VIDEO_COLORFORMAT_NV12M_S10B;
             pDstPad->nPlane = 2;
 
-#ifdef USE_SINGLE_PALNE_SUPPORT
+#ifdef USE_SINGLE_PLANE_SUPPORT
             if (pCtx->videoCtx.instInfo.eSecurityType == VIDEO_SECURE) {
                 pOutGeometry->eColorFormat = VIDEO_COLORFORMAT_NV12_S10B;
                 pDstPad->nPlane = 1;
