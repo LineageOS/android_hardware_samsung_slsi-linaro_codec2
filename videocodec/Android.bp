@@ -55,6 +55,9 @@ cc_library_static {
     }) + select(soong_config_variable("openmax", "SUPPORT_MFC_ENC_BT2020"), {
         true: ["-DBOARD_SUPPORT_MFC_ENC_BT2020"],
         default: [],
+    }) + select(soong_config_variable("openmax", "USE_SINGLE_PLANE_IN_DRM"), {
+        true: ["-DUSE_SINGLE_PLANE_IN_DRM"],
+        default: [],
     }),
     header_libs: [
         "libexynosc2_videocodec_headers",

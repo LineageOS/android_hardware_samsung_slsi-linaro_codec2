@@ -1183,6 +1183,12 @@ void ExynosVideoCodecDec::applyConfig_PixelFormat(ExynosParams &params) {
         [[fallthrough]];
     case HAL_PIXEL_FORMAT_YCBCR_420_888:
         format = (uint32_t)DEFAULT_PIXEL_FORMAT;
+#ifdef USE_SINGLE_PLANE_IN_DRM
+        /* the secure world protects every plane as a separate buffer */
+        if (mCodecImpl->mVideoInstInfo.eSecurityType == VIDEO_SECURE) {
+            format = HAL_PIXEL_FORMAT_EXYNOS_YCbCr_420_SPN;
+        }
+#endif
         break;
     case HAL_PIXEL_FORMAT_YV12:
         format = HAL_PIXEL_FORMAT_EXYNOS_YV12_M;

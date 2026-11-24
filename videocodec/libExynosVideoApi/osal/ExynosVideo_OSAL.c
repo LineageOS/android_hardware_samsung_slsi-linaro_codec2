@@ -173,7 +173,7 @@ ExynosVideoColorFormatType Codec_OSAL_PixelFormatToColorFormat(
     case V4L2_PIX_FMT_NV12N_SBWC_256_10B:
         eColorFormat = VIDEO_COLORFORMAT_NV12_10B_256_SBWC;
         break;
-#ifdef USE_SINGLE_PALNE_SUPPORT
+#ifdef USE_SINGLE_PLANE_SUPPORT
     case V4L2_PIX_FMT_NV12N_10B:
         eColorFormat = VIDEO_COLORFORMAT_NV12_S10B;
         break;
@@ -297,7 +297,7 @@ unsigned int Codec_OSAL_ColorFormatToPixelFormat(
     case VIDEO_COLORFORMAT_NV12_10B_64_SBWC_L:
         nPixelFormat = V4L2_PIX_FMT_NV12M_SBWCL_64_10B;
         break;
-#ifdef USE_SINGLE_PALNE_SUPPORT
+#ifdef USE_SINGLE_PLANE_SUPPORT
     case VIDEO_COLORFORMAT_NV12_S10B:
         nPixelFormat = V4L2_PIX_FMT_NV12N_10B;
         break;
