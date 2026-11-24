@@ -14,10 +14,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include <algorithm>
+
 #include <media/stagefright/foundation/ColorUtils.h>
 #include <cutils/properties.h>
 #include <system/graphics.h>
 #include "exynos_format.h"
+#include <linux/videodev2_exynos_media.h>
 
 #include "ExynosC2Buffer.h"
 #include "ExynosDef.h"
@@ -288,6 +291,10 @@ void ExynosUtils::GetYUVPlaneInfo(
         size[0] = (ALIGN(width, WIDTH_ALIGN) * ALIGN(height, HW_HEIGHT_ALIGN)) +
                   (ALIGN((ALIGN(width, WIDTH_ALIGN) * ALIGN((ALIGN(height, HW_HEIGHT_ALIGN) / 2),
                     HW_CHROMA_VALIGN)), HW_HEIGHT_ALIGN));
+#ifdef NV12N_Y_SIZE
+        /* MFC checks the buffer against the NV12N layout of the kernel, which may be padded */
+        size[0] = std::max(size[0], (unsigned int)(NV12N_Y_SIZE(width, height) + NV12N_CBCR_SIZE(width, height)));
+#endif
     }
         break;
 /* user format */

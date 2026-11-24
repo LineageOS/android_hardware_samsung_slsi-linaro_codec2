@@ -47,6 +47,7 @@ cc_library_static {
     }),
 
     header_libs: [
+        "device_kernel_headers",
         "libexynosc2_base_headers",
         "libexynosc2_osal_headers",
         "libexynos_headers",
