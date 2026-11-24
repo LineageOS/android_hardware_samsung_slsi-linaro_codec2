@@ -248,7 +248,7 @@ void ExynosUtils::GetYUVPlaneInfo(
         cnt     = 2;
         size[0] = (ALIGN(width, WIDTH_ALIGN) * ALIGN(height, HW_HEIGHT_ALIGN))
                     + HW_EXTRA_BYTES;
-        size[1] = (ALIGN(width, WIDTH_ALIGN) * ALIGN(ALIGN(height, HW_HEIGHT_ALIGN) / 2, HW_CHROMA_VALIGN))
+        size[1] = (ALIGN(ALIGN(width, WIDTH_ALIGN) * ALIGN(ALIGN(height, HW_HEIGHT_ALIGN) / 2, HW_CHROMA_VALIGN), 256))
                     + HW_EXTRA_BYTES;
     }
         break;
@@ -260,7 +260,7 @@ void ExynosUtils::GetYUVPlaneInfo(
         cnt         = 3;
         size[0]     = (stride * ALIGN(height, HW_HEIGHT_ALIGN))
                         + HW_EXTRA_BYTES;
-        size[1]     = (ALIGN(stride / 2, WIDTH_ALIGN) * ALIGN(ALIGN(height, HW_HEIGHT_ALIGN) / 2, HW_CHROMA_VALIGN))
+        size[1]     = (ALIGN(ALIGN(stride / 2, WIDTH_ALIGN) * ALIGN(ALIGN(height, HW_HEIGHT_ALIGN) / 2, HW_CHROMA_VALIGN), 256))
                         + HW_EXTRA_BYTES;
         size[2]     = size[1];
     }
