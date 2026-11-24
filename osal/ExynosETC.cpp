@@ -14,6 +14,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include <algorithm>
+
 #include <media/stagefright/foundation/ColorUtils.h>
 #include <cutils/properties.h>
 #include <system/graphics.h>
@@ -288,6 +290,14 @@ void ExynosUtils::GetYUVPlaneInfo(
         size[0] = (ALIGN(width, WIDTH_ALIGN) * ALIGN(height, HW_HEIGHT_ALIGN)) +
                   (ALIGN((ALIGN(width, WIDTH_ALIGN) * ALIGN((ALIGN(height, HW_HEIGHT_ALIGN) / 2),
                     HW_CHROMA_VALIGN)), HW_HEIGHT_ALIGN));
+        /*
+         * MFC checks the buffer against the NV12N layout of the kernel. Older kernels pad
+         * every plane with 256 bytes, newer ones use a 64 byte stride instead.
+         */
+        size[0] = std::max({size[0],
+                (unsigned int)(ALIGN(width, 16) * ALIGN(height, 16) + 256 +
+                               ALIGN(ALIGN(width, 16) * (ALIGN(height, 16) / 2) + 256, 16)),
+                (unsigned int)(ALIGN(width, 64) * ALIGN(height, 16) * 3 / 2)});
     }
         break;
 /* user format */
