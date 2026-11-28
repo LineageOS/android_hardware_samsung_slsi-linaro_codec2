@@ -291,6 +291,7 @@ private:
 };
 
 namespace ExynosUtils {
+    unsigned int GetKernelNV12NSize(unsigned int width, unsigned int height);
     void GetYUVPlaneInfo(int width, int height, int format, int &cnt, unsigned int size[BASE_BUFFER_MAX_PLANES], uint64_t flags = 0);
     void GetYUVImageInfo(int width, int height, int format, int &cnt, unsigned int size[BASE_BUFFER_MAX_PLANES], uint64_t flags = 0);
     int GetPlaneCnt(int format);
