@@ -31,6 +31,27 @@ cc_library_headers {
 }
 
 cc_library_static {
+    name: "libExynosC2MediaUtils",
+    defaults: ["libExynosC2_common_defaults"],
+    proprietary: true,
+    cflags: [
+        "-fPIC",
+        "-O3",
+        "-Werror",
+        "-Wall",
+        "-std=gnu++1z",
+        "-std=c++2a",
+    ],
+
+    header_libs: [
+        "device_kernel_headers",
+    ],
+    srcs: [
+        "ExynosMediaUtils.cpp",
+    ],
+}
+
+cc_library_static {
     name: "libExynosC2OSAL",
     defaults: ["libExynosC2_common_defaults"],
     proprietary: true,
@@ -63,6 +84,7 @@ cc_library_static {
         "libui",
         "libexynosgraphicbuffer",
     ],
+    whole_static_libs: ["libExynosC2MediaUtils"],
     srcs: [
         "ExynosBufferAllocator.cpp",
         "ExynosETC.cpp",
