@@ -20,6 +20,7 @@
 #include <string>
 #include <memory>
 #include <map>
+#include <functional>
 
 #include "ExynosDef.h"
 #include "ExynosLog.h"
