@@ -357,6 +357,10 @@ ExynosErrorType ExynosVideoCodecCommon::commonSrcDequeue(std::shared_ptr<CodecIm
 
             ExynosLogD("[%s] input is corrupted", __FUNCTION__);
         }
+        if ((buf.obj.get() != nullptr) && (buf.obj->mImageInfo.eFrameInfo & FrameInfo::EndOfStream)) {
+            buf.eDataInfo = DataInfo::UnusedData;
+            ExynosLogI("[%s] wait for an output for EOS handling", __FUNCTION__);
+        }
     } else {
         ExynosLogV("[%s] input data has valid output data", __FUNCTION__);
     }
